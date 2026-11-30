@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مهندسة الرياضيات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1d3a;--card:#ffffffee;--ink:#12213f;--acc:#00a6e8;--acc2:#a0286e;--ok:#1b9a5a;--bad:#d33;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Cairo,Tahoma,Arial,sans-serif;color:#fff;min-height:100vh;background-color:var(--bg);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' fill='none' stroke='%2300a6e8' stroke-opacity='.28' stroke-width='2'%3E%3Cpath d='M40 440 L200 440 L120 300Z'/%3E%3Cpath d='M300 120 L500 120 L400 -20Z' transform='translate(0 60)'/%3E%3Ccircle cx='400' cy='400' r='70'/%3E%3Cpath d='M40 40 H180 M40 40 V160' stroke-dasharray='6 6'/%3E%3Cpath d='M260 260 L330 190 M260 260 L330 330' /%3E%3Crect x='60' y='120' width='60' height='60' transform='rotate(18 90 150)'/%3E%3Ctext x='330' y='270' font-size='44' fill='%2300a6e8' fill-opacity='.3' stroke='none'%3Eπ%3C/text%3E%3Ctext x='200' y='500' font-size='34' fill='%2300a6e8' fill-opacity='.3' stroke='none'%3E∠ √ ∑%3C/text%3E%3C/svg%3E"),
+linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(circle at 20% 0,#14336a,#0b1d3a 60%);
+background-size:520px 520px,28px 28px,28px 28px,auto;background-attachment:fixed}
+header{text-align:center;padding:26px 14px 6px}
+h1{margin:0;font-size:clamp(28px,6vw,44px);font-weight:800;letter-spacing:.5px}
+h1 span{color:var(--acc)}
+.sub{margin:6px 0 0;opacity:.9;font-size:18px}
+.wrap{max-width:900px;margin:0 auto;padding:12px 14px 50px}
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 8px 28px #0006}
+.hide{display:none!important}
+input[type=text],input[type=password]{width:100%;padding:13px;border-radius:12px;border:2px solid #b8c7e0;font:inherit;font-size:18px;text-align:center}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 20px;font-weight:700;font-size:17px;background:var(--acc);color:#fff}
+button.alt{background:var(--acc2)}button.ghost{background:#e5edf8;color:var(--ink)}
+button:disabled{opacity:.5}
+.err{color:var(--bad);font-weight:700;min-height:24px}
+.icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);background:#f2f6fc;border-radius:14px;padding:14px 8px;text-align:center;font-size:14px;font-weight:700;line-height:1.5}
+.ic i{font-style:normal;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:27px;color:#fff}
+.tabs{display:flex;gap:10px;margin:10px 0}
+.tabs button{flex:1;background:#ffffff22;border:2px solid #ffffff44}
+.tabs button.on{background:var(--acc);border-color:var(--acc)}
+h2{margin:0 0 10px;color:var(--acc2)}h3{margin:14px 0 6px;color:#0a6fa0}
+.box{background:#e8f6fd;border-right:5px solid var(--acc);padding:10px 14px;border-radius:10px;margin:10px 0}
+.formula{background:#fff7d9;border:2px dashed #e0b400;border-radius:10px;padding:10px;text-align:center;font-weight:800;font-size:20px;direction:rtl}
+.sol{background:#eefaf2;border:2px solid var(--ok);border-radius:10px;padding:10px 14px;margin-top:8px}
+svg.plane{width:100%;max-width:460px;display:block;margin:8px auto;background:#fff;border-radius:12px;border:2px solid #cfe0f5}
+input[type=range]{width:100%}
+.opt{display:block;width:100%;text-align:right;margin:7px 0;background:#eef3fb;color:var(--ink);border:2px solid #c6d4ea}
+.opt.sel{background:#cfeeff;border-color:var(--acc)}
+.opt.right{background:#d5f5e1;border-color:var(--ok)}.opt.wrong{background:#fde0e0;border-color:var(--bad)}
+.q{border-bottom:1px solid #d6e0ef;padding:8px 0}
+.score{font-size:30px;font-weight:800;text-align:center;color:var(--acc2)}
+.pill{display:inline-block;background:#ffffff22;border-radius:20px;padding:4px 14px;margin:2px}
+.tp{border:2px dashed var(--acc2)}
+</style>
+</head>
+<body>
+<header>
+<h1>مهندسة <span>الرياضيات</span></h1>
+<p class="sub">الصف التاسع &nbsp;|&nbsp; ٤-٢ التكبير</p>
+</header>
+<div class="wrap">
+
+<section id="gate" class="card">
+<h2>🔒 أدخل كلمة المرور للدخول</h2>
+<input type="password" id="pw" placeholder="كلمة المرور" autocomplete="off">
+<p class="err" id="gerr"></p>
+<button id="go" style="width:100%">دخول</button>
+<div class="icons">
+<a class="ic" href="https://wa.me/96569943365" target="_blank" rel="noopener"><i style="background:#25d366">💬</i>للاستفسارات اضغط هنا<br>+96569943365</a>
+<a class="ic" href="https://t.me/+pjyOcLAg1NY3ZTRk" target="_blank" rel="noopener"><i style="background:#2aabee">✈️</i>الانضمام إلى التليجرام لمزيد من الملفات</a>
+<a class="ic" href="https://www.instagram.com/seddd.ra?avpt=MWhodWRzcWlseTE5cQ%3D%3D&utm_source=qr" target="_blank" rel="noopener"><i style="background:linear-gradient(45deg,#f9a03f,#d6249f,#5851db)">📷</i>للمزيد من الاختبارات انضم إلى انستجرام</a>
+<a class="ic" href="https://chat.whatsapp.com/EvF5xxo70IkLfv2zuS9FWO" target="_blank" rel="noopener"><i style="background:#128c7e">👥</i>الانضمام إلى مجتمع الواتساب</a>
+<a class="ic" href="https://wa.me/201023083227" target="_blank" rel="noopener"><i style="background:#075e54">📞</i>اضغط هنا للتواصل واتساب آخر</a>
+</div>
+</section>
+
+<main id="main" class="hide">
+<div class="tabs"><button id="t1" class="on">📘 شرح تفاعلي</button><button id="t2">📝 الاختبار</button><button id="tt" class="ghost hide">⚙️ لوحة المعلم</button></div>
+
+<section id="teacher" class="card tp hide">
+<h2>⚙️ لوحة المعلم</h2>
+<p>غيّر كلمة مرور دخول الطلاب (الشرح التفاعلي والاختبار). بعد الحفظ تُنشر نسخة جديدة من الموقع تلقائيًا.</p>
+<input type="text" id="npw" placeholder="كلمة المرور الجديدة">
+<p class="err" id="terr"></p>
+<button class="alt" id="savepw">حفظ كلمة المرور الجديدة</button>
+</section>
+
+<section id="explain">
+<div class="card">
+<h2>١) فكرة التكبير</h2>
+<p>التكبير تحويل هندسي <b>غير متقايس</b> (لا يحافظ على الأبعاد). له <b>مركز</b> ثابت (و) و<b>معامل تكبير</b> (م). كل نقطة أ وصورتها أ´ ومركز التكبير (و) على استقامة واحدة، ويكون: <b>وأ´ = م × وأ</b></p>
+<div class="box">• م &gt; ١ ← <b>تكبير</b> &nbsp;&nbsp; • صفر &lt; م &lt; ١ ← <b>تصغير</b> &nbsp;&nbsp; • م = ١ ← الشكل وصورته متطابقان</div>
+<div class="formula">(س ، ص) ←ت(و ، م)← (م س ، م ص)</div>
+<div class="box">• نسبة محيط الصورة إلى محيط الشكل = م<br>• نسبة مساحة الصورة إلى مساحة الشكل = م²<br>• التكبير يحافظ على: الاستقامة، البينية، قياسات الزوايا، التوازي، الاتجاه الدوراني</div>
+</div>
+
+<div class="card">
+<h2>٢) جرّب بنفسك</h2>
+<p>المثلث أ(٢،١) ب(٢،٣) جـ(٤،١) — حرّك المعامل (م) وشاهد الصورة:</p>
+<input type="range" id="mr" min="0.5" max="3" step="0.5" value="2">
+<div style="text-align:center"><span class="pill" style="background:#0b1d3a;color:#fff">م = <b id="mv"></b></span> <span class="pill" style="background:#a0286e;color:#fff" id="mk"></span></div>
+<svg id="pl" class="plane" viewBox="-10 -10 320 320"></svg>
+<p id="mimg" style="text-align:center;font-weight:700"></p>
+</div>
+
+<div class="card">
+<h2>٣) مسائل محلولة (بأرقام جديدة)</h2>
+<div id="ex"></div>
+</div>
+
+<div class="card">
+<h2>٤) 🎲 مسألة جديدة بأرقام مختلفة</h2>
+<p>اضغط الزر لتوليد مسألة جديدة من أفكار الدرس، حاول حلها ثم اعرض الحل.</p>
+<button class="alt" id="gen">🎲 توليد مسألة جديدة</button>
+<div id="gq" class="hide" style="margin-top:12px">
+<div class="box" id="gqt" style="font-weight:700"></div>
+<button class="ghost" id="gsb">عرض الحل</button>
+<div class="sol hide" id="gsol"></div>
+</div>
+</div>
+</section>
+
+<section id="quiz" class="hide">
+<div class="card" id="qstart">
+<h2>📝 اختبار التكبير ٤-٢</h2>
+<p>٨ أسئلة اختيار من متعدد، والأرقام تتغير في كل محاولة.</p>
+<label>اكتب اسمك (إجباري قبل البدء):</label>
+<input type="text" id="sname" placeholder="اسم الطالب">
+<p class="err" id="serr"></p>
+<button id="sbtn" style="width:100%">ابدأ الاختبار</button>
+</div>
+<div class="card hide" id="qbody"></div>
+<div class="card hide" id="qres"></div>
+</section>
+</main>
+</div>
+
+<script>
+const SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+const PWH="yhwgar";
+const TEACHER="96569943365";
+const $=id=>document.getElementById(id);
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).replace(".","٫");
+const hs=s=>{let x=5381;for(const c of s)x=(x*33^c.charCodeAt(0))>>>0;return x.toString(36)};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pt=(x,y)=>"("+ar(x)+" ، "+ar(y)+")";
+const fr=(k)=>"١/"+ar(k);
+
+// ---- دخول
+function login(){
+  if(hs($("pw").value.trim())===PWH){$("gate").classList.add("hide");$("main").classList.remove("hide");}
+  else $("gerr").textContent="كلمة المرور غير صحيحة، حاول مرة أخرى";
+}
+$("go").onclick=login;$("pw").onkeydown=e=>{if(e.key==="Enter")login()};
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
+function tab(n){$("explain").classList.toggle("hide",n!==1);$("quiz").classList.toggle("hide",n!==2);$("t1").classList.toggle("on",n===1);$("t2").classList.toggle("on",n===2)}
+
+// ---- لوحة المعلم
+(async()=>{
+  try{
+    const u=await claude.use("user");
+    if(u&&await u.isOwner()){$("tt").classList.remove("hide");}
+  }catch(e){}
+})();
+$("tt").onclick=()=>$("teacher").classList.toggle("hide");
+$("savepw").onclick=async()=>{
+  const v=$("npw").value.trim();
+  if(v.length<3){$("terr").textContent="اكتب كلمة مرور من ٣ أحرف على الأقل";return}
+  try{
+    const a=await claude.use("artifact");
+    if(!a){$("terr").textContent="النشر غير متاح الآن";return}
+    const doc=SRC.replace(/const PWH="[^"]*"/,()=>'const PWH="'+hs(v)+'"');
+    $("terr").style.color="#1b9a5a";$("terr").textContent="جارٍ الحفظ...";
+    await a.publish(doc);
+  }catch(e){$("terr").style.color="";$("terr").textContent="تعذر الحفظ ("+(e&&e.code||"خطأ")+")"}
+};
+
+// ---- الرسم التفاعلي
+const S=30,O=[20,280];
+const X=x=>O[0]+x*S,Y=y=>O[1]-y*S;
+function draw(){
+  const m=+$("mr").value,T=[[2,1],[2,3],[4,1]],I=T.map(p=>[p[0]*m,p[1]*m]);
+  $("mv").textContent=ar(m);
+  $("mk").textContent=m>1?"تكبير":m<1?"تصغير":"تطابق";
+  let g="";
+  for(let i=0;i<=10;i++){g+=`<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="300" stroke="#e3ebf6"/><line x1="0" y1="${Y(i)}" x2="320" y2="${Y(i)}" stroke="#e3ebf6"/>`}
+  g+=`<line x1="${X(0)}" y1="0" x2="${X(0)}" y2="300" stroke="#12213f" stroke-width="2"/><line x1="0" y1="${Y(0)}" x2="320" y2="${Y(0)}" stroke="#12213f" stroke-width="2"/>`;
+  const poly=(P,c,f)=>`<polygon points="${P.map(p=>X(p[0])+","+Y(p[1])).join(" ")}" fill="${f}" stroke="${c}" stroke-width="3"/>`;
+  g+=poly(I,"#a0286e","#a0286e22")+poly(T,"#00a6e8","#00a6e855");
+  I.forEach((p,i)=>{g+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(p[0])}" y2="${Y(p[1])}" stroke="#999" stroke-dasharray="4 4"/>`});
+  g+=`<text x="${X(0)-14}" y="${Y(0)+16}" font-size="14" fill="#12213f">و</text>`;
+  $("pl").innerHTML=g;
+  $("mimg").textContent="أ´"+pt(I[0][0],I[0][1])+"   ب´"+pt(I[1][0],I[1][1])+"   جـ´"+pt(I[2][0],I[2][1]);
+}
+$("mr").oninput=draw;draw();
+
+// ---- مسائل محلولة
+const EX=[
+["عيّن صورة النقطة أ (٣ ، ٢) تحت تأثير ت (و ، ٤).","(٣ ، ٢) ← (٤×٣ ، ٤×٢) = (١٢ ، ٨)<br>إذن أ´ (١٢ ، ٨)"],
+["ارسم صورة المثلث أ(١،٢) ب(٣،١) جـ(٢،٤) بالتكبير ت (و ، ٣).","(س ، ص) ← (٣س ، ٣ص)<br>أ´ (٣ ، ٦) &nbsp; ب´ (٩ ، ٣) &nbsp; جـ´ (٦ ، ١٢)<br>ثم نصل النقاط أ´ ب´ جـ´."],
+["المستطيل أ(٦،٣) ب(٦،٩) جـ(-٣،٩) د(-٣،٣). ارسم صورته بالتصغير ت (و ، ١/٣) وأوجد نسبة المحيطين والمساحتين.","(س ، ص) ← (١/٣ س ، ١/٣ ص)<br>أ´ (٢ ، ١) &nbsp; ب´ (٢ ، ٣) &nbsp; جـ´ (-١ ، ٣) &nbsp; د´ (-١ ، ١)<br>نسبة المحيطين = م = ١/٣<br>نسبة المساحتين = م² = ١/٩"],
+["شكل هندسي مساحته ٣٦ م²، ومساحة صورته تحت تأثير تكبير ما ١٤٤ م². أوجد معامل التكبير.","مساحة الصورة ÷ مساحة الشكل = م²<br>١٤٤ ÷ ٣٦ = م² ← م² = ٤ ← م = ٢"],
+["النقطة أ (٣ ، -٢) وصورتها أ´ (١٥ ، -١٠) تحت تكبير مركزه نقطة الأصل. أوجد م.","م = ١٥ ÷ ٣ = ٥ &nbsp; (تحقق: -١٠ ÷ -٢ = ٥ ✓)<br>إذن م = ٥"],
+["شكل محيطه ٢٠ م ومحيط صورته ٦٠ م. أوجد معامل التكبير.","م = محيط الصورة ÷ محيط الشكل = ٦٠ ÷ ٢٠ = ٣"],
+["مستطيل بعداه ٢ سم و ٤ سم. أوجد محيط ومساحة صورته تحت تأثير ت (و ، ٣).","المحيط = ٢(٢+٤) = ١٢ ← محيط الصورة = ١٢ × ٣ = ٣٦ سم<br>المساحة = ٢×٤ = ٨ ← مساحة الصورة = ٨ × ٩ = ٧٢ سم²"]
+];
+$("ex").innerHTML=EX.map((e,i)=>`<div class="q"><b>مسألة ${ar(i+1)}:</b> ${e[0]}<br><button class="ghost" data-i="${i}" style="margin-top:8px">عرض الحل</button><div class="sol hide">${e[1]}</div></div>`).join("");
+$("ex").onclick=e=>{const b=e.target.closest("button");if(!b)return;const s=b.nextElementSibling;s.classList.toggle("hide");b.textContent=s.classList.contains("hide")?"عرض الحل":"إخفاء الحل"};
+
+// ---- مولّد المسائل
+const PG=[
+()=>{const x=R(1,9),y=R(-6,9)||2,k=R(2,6);return[`عيّن صورة النقطة أ ${pt(x,y)} تحت تأثير ت (و ، ${ar(k)}).`,`(س ، ص) ← (${ar(k)}س ، ${ar(k)}ص)<br>(${ar(k)}×${ar(x)} ، ${ar(k)}×${ar(y)}) = ${pt(k*x,k*y)}<br>إذن أ´ ${pt(k*x,k*y)}`]},
+()=>{const k=R(2,4),P=[[R(1,3),R(1,3)],[R(2,5),R(1,3)],[R(1,4),R(3,5)]];const n=["أ","ب","جـ"];return[`ارسم صورة المثلث أ${pt(...P[0])} ب${pt(...P[1])} جـ${pt(...P[2])} بالتكبير ت (و ، ${ar(k)}).`,`(س ، ص) ← (${ar(k)}س ، ${ar(k)}ص)<br>`+P.map((p,i)=>`${n[i]}´ ${pt(k*p[0],k*p[1])}`).join(" &nbsp; ")+`<br>ثم نصل النقاط.`]},
+()=>{const k=R(2,4),a=R(1,3),b=R(1,3)+1,c=R(1,2);return[`المستطيل أ${pt(k*a,k*c)} ب${pt(k*a,k*(c+b))} جـ${pt(-k*a,k*(c+b))} د${pt(-k*a,k*c)}. أوجد صورته بالتصغير ت (و ، ${fr(k)}) ونسبة المحيطين والمساحتين.`,`(س ، ص) ← (${fr(k)} س ، ${fr(k)} ص)<br>أ´ ${pt(a,c)} &nbsp; ب´ ${pt(a,c+b)} &nbsp; جـ´ ${pt(-a,c+b)} &nbsp; د´ ${pt(-a,c)}<br>نسبة المحيطين = م = ${fr(k)}<br>نسبة المساحتين = م² = ${fr(k*k)}`]},
+()=>{const m=R(2,6),s=R(3,15);return[`شكل هندسي مساحته ${ar(s)} م² ومساحة صورته تحت تأثير تكبير ما ${ar(s*m*m)} م². أوجد معامل التكبير.`,`مساحة الصورة ÷ مساحة الشكل = م²<br>${ar(s*m*m)} ÷ ${ar(s)} = م² ← م² = ${ar(m*m)} ← م = ${ar(m)}`]},
+()=>{const m=R(2,6),x=R(1,5),y=R(-5,-1);return[`النقطة أ ${pt(x,y)} وصورتها أ´ ${pt(m*x,m*y)} تحت تكبير مركزه نقطة الأصل. أوجد معامل التكبير.`,`م = ${ar(m*x)} ÷ ${ar(x)} = ${ar(m)}<br>تحقق: ${ar(m*y)} ÷ ${ar(y)} = ${ar(m)} ✓<br>إذن م = ${ar(m)}`]},
+()=>{const m=R(2,6),p=R(5,25);return[`شكل هندسي محيطه ${ar(p)} م ومحيط صورته ${ar(p*m)} م. أوجد معامل التكبير.`,`م = محيط الصورة ÷ محيط الشكل = ${ar(p*m)} ÷ ${ar(p)} = ${ar(m)}`]},
+()=>{const m=R(2,5),a=R(2,6),b=R(2,8);return[`مستطيل بعداه ${ar(a)} سم و ${ar(b)} سم. أوجد محيط ومساحة صورته تحت تأثير ت (و ، ${ar(m)}).`,`المحيط = ٢(${ar(a)}+${ar(b)}) = ${ar(2*(a+b))} ← محيط الصورة = ${ar(2*(a+b))} × ${ar(m)} = ${ar(2*(a+b)*m)} سم<br>المساحة = ${ar(a)}×${ar(b)} = ${ar(a*b)} ← مساحة الصورة = ${ar(a*b)} × ${ar(m*m)} = ${ar(a*b*m*m)} سم²`]},
+()=>{const k=R(2,5),a=R(1,6),b=R(-5,6)||3;return[`صورة النقطة جـ تحت تأثير ت (و ، ${ar(k)}) هي جـ´ ${pt(k*a,k*b)}. أوجد إحداثيات النقطة جـ.`,`جـ´ = (${ar(k)}س ، ${ar(k)}ص)<br>س = ${ar(k*a)} ÷ ${ar(k)} = ${ar(a)} ، ص = ${ar(k*b)} ÷ ${ar(k)} = ${ar(b)}<br>إذن جـ ${pt(a,b)}`]},
+()=>{const m=R(2,5),p=R(2,9);return[`شكل محيطه ${ar(p)} سم. إذا كانت نسبة مساحة صورته إلى مساحته ${ar(m*m)}، فما محيط صورته؟`,`م² = ${ar(m*m)} ← م = ${ar(m)}<br>محيط الصورة = ${ar(p)} × ${ar(m)} = ${ar(p*m)} سم`]}
+];
+let lastG=-1;
+$("gen").onclick=()=>{
+  let i;do{i=R(0,PG.length-1)}while(i===lastG);lastG=i;
+  const g=PG[i]();
+  $("gqt").textContent=g[0];$("gsol").innerHTML=g[1];
+  $("gsol").classList.add("hide");$("gsb").textContent="عرض الحل";$("gq").classList.remove("hide");
+};
+$("gsb").onclick=()=>{const s=$("gsol");s.classList.toggle("hide");$("gsb").textContent=s.classList.contains("hide")?"عرض الحل":"إخفاء الحل"};
+
+// ---- الاختبار
+const GEN=[
+()=>{const x=R(1,6),y=R(2,7),k=R(2,5);return{q:`ما صورة النقطة ${pt(x,y)} تحت تأثير ت (و ، ${ar(k)}) ؟`,a:pt(k*x,k*y),d:[pt(x+k,y+k),pt(k*x,y),pt(x,k*y),pt(x*k+1,y*k)]}},
+()=>{const m=R(2,5),x=R(1,4),y=R(1,5);return{q:`تكبير مركزه نقطة الأصل حوّل ${pt(x,y)} إلى ${pt(m*x,m*y)}. ما معامل التكبير؟`,a:ar(m),d:[ar(m+1),fr(m),ar(m*x),ar(m+2)]}},
+()=>{const m=R(2,5),s=R(3,12);return{q:`مساحة شكل ${ar(s)} سم²، ومساحة صورته ${ar(s*m*m)} سم². ما معامل التكبير؟`,a:ar(m),d:[ar(m*m),ar(m+1),ar(m*2),fr(m)]}},
+()=>{const m=R(2,6),p=R(3,9);return{q:`محيط شكل ${ar(p)} سم ومحيط صورته ${ar(p*m)} سم. ما معامل التكبير؟`,a:ar(m),d:[ar(m*m),ar(m+1),fr(m),ar(p)]}},
+()=>{const m=R(2,5),p=R(4,12);return{q:`مثلث محيطه ${ar(p)} سم. ما محيط صورته تحت تأثير ت (و ، ${ar(m)}) ؟`,a:ar(p*m),d:[ar(p*m*m),ar(p+m),ar(p*m+m),ar(p*2*m)]}},
+()=>{const m=R(2,4),s=R(4,10);return{q:`مساحة مستطيل ${ar(s)} سم². ما مساحة صورته تحت تأثير ت (و ، ${ar(m)}) ؟`,a:ar(s*m*m),d:[ar(s*m),ar(s+m*m),ar(s*2*m),ar(s*m*m+m)]}},
+()=>{const k=R(2,4),a=R(1,4),b=R(1,4)+1;return{q:`ما صورة النقطة ${pt(k*a,k*b)} تحت تأثير ت (و ، ${fr(k)}) ؟`,a:pt(a,b),d:[pt(k*k*a,k*k*b),pt(a+k,b+k),pt(k*a,b),pt(a,k*b)]}},
+()=>{const ms=[[0.5,"تصغير"],[2,"تكبير"],[3,"تكبير"],[1,"تطابق (الشكل وصورته متطابقان)"],[0.25,"تصغير"]],c=ms[R(0,4)];return{q:`التحويل ت (و ، ${ar(c[0])}) يمثّل:`,a:c[1],d:["تكبير","تصغير","تطابق (الشكل وصورته متطابقان)","انعكاس"].filter(x=>x!==c[1]).slice(0,3)}}
+];
+let QS=[],ANS=[],NAME="";
+$("sbtn").onclick=()=>{
+  const n=$("sname").value.trim();
+  if(!n){$("serr").textContent="يجب كتابة اسم الطالب قبل بدء الاختبار";return}
+  if(!confirm("الطالب: "+n+"\nهل أنت متأكد من بدء الاختبار الآن؟"))return;
+  NAME=n;$("serr").textContent="";
+  QS=GEN.map(g=>{const o=g();const list=[o.a,...[...new Set(o.d)].filter(x=>x!==o.a)].slice(0,4);return{q:o.q,a:o.a,o:shuf(list)}});
+  ANS=QS.map(()=>null);
+  $("qstart").classList.add("hide");$("qbody").classList.remove("hide");$("qres").classList.add("hide");
+  renderQ();
+};
+function renderQ(){
+  $("qbody").innerHTML=`<h2>الطالب: <span id="nm"></span></h2>`+QS.map((q,i)=>`<div class="q"><b>${ar(i+1)}) ${q.q}</b>`+q.o.map((o,j)=>`<button class="opt${ANS[i]===j?" sel":""}" data-i="${i}" data-j="${j}">${o}</button>`).join("")+`</div>`).join("")+`<button id="fin" style="width:100%;margin-top:12px">إنهاء وعرض النتيجة</button>`;
+  $("nm").textContent=NAME;
+}
+$("qbody").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.id==="fin"){
+    const left=ANS.filter(x=>x===null).length;
+    if(left&&!confirm("لديك "+ar(left)+" أسئلة بدون إجابة. هل تريد الإنهاء؟"))return;
+    return finish();
+  }
+  ANS[+b.dataset.i]=+b.dataset.j;renderQ();
+};
+function finish(){
+  const sc=QS.reduce((s,q,i)=>s+(ANS[i]!==null&&q.o[ANS[i]]===q.a?1:0),0),pc=Math.round(sc/QS.length*100);
+  const msg=`نتيجة اختبار مهندسة الرياضيات\nالطالب: ${NAME}\nالصف التاسع - التكبير ٤-٢\nالدرجة: ${ar(sc)} من ${ar(QS.length)} (${ar(pc)}٪)`;
+  $("qbody").classList.add("hide");$("qres").classList.remove("hide");
+  $("qres").innerHTML=`<div class="score">${ar(sc)} / ${ar(QS.length)}</div><p style="text-align:center;font-weight:700" id="rn"></p><p style="text-align:center">${pc>=80?"ممتاز! 🌟":pc>=50?"جيد، راجع الأخطاء 👍":"راجع الشرح وحاول مرة أخرى 💪"}</p>`
+  +QS.map((q,i)=>`<div class="q"><b>${ar(i+1)}) ${q.q}</b>`+q.o.map((o,j)=>`<div class="opt ${o===q.a?"right":ANS[i]===j?"wrong":""}">${o}${o===q.a?" ✔":""}</div>`).join("")+`</div>`).join("")
+  +`<a class="ic" style="flex-direction:row;justify-content:center;background:#25d366;color:#fff;font-size:18px" target="_blank" rel="noopener" href="https://wa.me/${TEACHER}?text=${encodeURIComponent(msg)}">💬 إرسال نتيجتي إلى المعلم عبر واتساب</a>
+  <button class="ghost" id="again" style="width:100%;margin-top:10px">إعادة الاختبار بأرقام جديدة</button>`;
+  $("rn").textContent=NAME;
+  $("again").onclick=()=>{$("qres").classList.add("hide");$("qstart").classList.remove("hide")};
+}
+</script>
+</body>
+</html>
